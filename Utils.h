@@ -11,7 +11,6 @@
 
 #include <iostream>
 #include <string>
-#include <string_view>
 #include <vector>
 #include <sstream>
 #include <algorithm>
@@ -24,16 +23,15 @@ namespace Utils {
 
     // Xóa khoảng trắng ở đầu và cuối chuỗi
     inline std::string trim(const std::string& str) {
-        constexpr std::string_view whitespace = " \t\r\n";
+        const std::string whitespace = " \t\r\n";
 
-        const size_t first = str.find_first_not_of(whitespace);
-        if (first == std::string::npos) {
+        std::size_t start = str.find_first_not_of(whitespace);
+        if (start == std::string::npos) {
             return "";
         }
 
-        const size_t last = str.find_last_not_of(whitespace);
-
-        return str.substr(first, last - first + 1);
+        std::size_t end = str.find_last_not_of(whitespace);
+        return str.substr(start, end - start + 1);
     }
 
     // Chuyển chuỗi sang chữ thường
