@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cctype>
 #include <limits>
+#include <stdexcept>  // std::invalid_argument (g++ cu khong tu kem theo)
 
 namespace Utils {
     // Xóa khoảng trắng thừa ở đầu và cuối chuỗi
