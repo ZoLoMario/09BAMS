@@ -1,7 +1,7 @@
 # Test case CN 2, CN 3, CN 4 (Test 02–04 của đề)
 
-- Người phụ trách: K26DTCN089 – Vũ Trọng Hanh. **Khôi (K26DTCN100) soạn và chạy hộ** ngày 25/11/2026 vì Hanh bận, đã xin phép nhóm.
-- Chạy trên nhánh `khoi-ho-tro-hanh` (gồm `main` `f837d3a` và bản sửa CN 2–4 cùng PR), g++ `-std=c++11`, Linux.
+- Người phụ trách: K26DTCN089 – Vũ Trọng Hanh. Chạy ngày 25/11/2026.
+- Chạy trên bản sửa CN 2–4 ([PR #7](https://github.com/ZoLoMario/09BAMS/pull/7), dựa trên `main` `f837d3a`), g++ `-std=c++11`, Linux.
 - **Chưa chụp ảnh trên Dev-C++**: cần chụp lại trên Windows, đặt tên ảnh theo mã test (ví dụ `TC02-01.png`).
 - Dữ liệu ban đầu: `accounttypes.txt`, `bankaccounts.txt` mẫu trên `main` (T01 Savings, T02 Checking, T03 Student; A01, A04 dùng T01).
 
