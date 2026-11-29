@@ -14,12 +14,22 @@
 #include <iomanip>
 #include <sstream>
 
-// Do rong cac cot khi in ra man hinh bang screenString()
+// Do rong cac cot khi in ra man hinh bang screenString() (tinh ca 1 dau cach ngan cot).
+// Gia tri dai hon cot van in du, chi lam lech cot, khong dinh vao cot sau (xem printColumn)
 const int ID_WIDTH = 8;
-const int TYPE_WIDTH = 12;
-const int OWNER_WIDTH = 22;
+const int TYPE_WIDTH = 16;
+const int OWNER_WIDTH = 24;
 const int NUMBER_WIDTH = 12;
 const int BALANCE_WIDTH = 18;
+
+namespace {
+// In mot cot can trai rong width ky tu, LUON ket thuc bang 1 dau cach:
+// std::setw khong cat chuoi, nen neu khong co dau cach nay thi gia tri dai
+// (vd typeName "Basic Savings") se dinh lien vao cot tiep theo
+void printColumn(std::ostream& out, const std::string& value, int width) {
+    out << std::left << std::setw(width - 1) << value << ' ';
+}
+}
 
 /*
  * Ham: BankAccount (constructor)
@@ -101,11 +111,13 @@ std::string BankAccount::toString() const {
 /*
  * Ham: screenString
  * Chuc nang: Tra ve mot dong de in danh sach ra man hinh, cac cot can deu;
- *            balance can phai, 2 chu so thap phan, kem don vi tien te cua AccountType
+ *            balance can phai, 2 chu so thap phan, kem don vi tien te cua AccountType.
+ *            Cac cot luon cach nhau it nhat 1 dau cach (gia tri dai chi lam lech cot)
  * Tham so: khong
  * Tra ve: chuoi da can cot
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
- * Ngay viet: 23/11/2026
+ * Ngay viet: 23/11/2026; 29/11/2026 sua loi typeName dai (vd "Basic Savings")
+ *            in dinh lien vao ownerName: luon co dau cach giua cac cot, noi rong cot
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
  *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
@@ -113,11 +125,11 @@ std::string BankAccount::toString() const {
  */
 std::string BankAccount::screenString() const {
     std::ostringstream out;
-    out << std::left << std::setw(ID_WIDTH) << accountID
-        << std::setw(TYPE_WIDTH) << accountType.getTypeName()
-        << std::setw(OWNER_WIDTH) << ownerName
-        << std::setw(NUMBER_WIDTH) << accountNumber
-        << std::right << std::setw(BALANCE_WIDTH) << std::fixed << std::setprecision(2)
+    printColumn(out, accountID, ID_WIDTH);
+    printColumn(out, accountType.getTypeName(), TYPE_WIDTH);
+    printColumn(out, ownerName, OWNER_WIDTH);
+    printColumn(out, accountNumber, NUMBER_WIDTH);
+    out << std::right << std::setw(BALANCE_WIDTH) << std::fixed << std::setprecision(2)
         << balance << ' ' << accountType.getCurrency();
     return out.str();
 }
@@ -129,7 +141,7 @@ std::string BankAccount::screenString() const {
  * Tham so: khong
  * Tra ve: chuoi 2 dong (tieu de, gach ngang), khong co '\n' cuoi
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
- * Ngay viet: 23/11/2026
+ * Ngay viet: 23/11/2026; 29/11/2026 dung printColumn giong screenString
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
  *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
@@ -137,11 +149,11 @@ std::string BankAccount::screenString() const {
  */
 std::string BankAccount::screenHeader() {
     std::ostringstream out;
-    out << std::left << std::setw(ID_WIDTH) << "ID"
-        << std::setw(TYPE_WIDTH) << "Type"
-        << std::setw(OWNER_WIDTH) << "Owner"
-        << std::setw(NUMBER_WIDTH) << "Number"
-        << std::right << std::setw(BALANCE_WIDTH) << "Balance" << " Currency" << '\n'
+    printColumn(out, "ID", ID_WIDTH);
+    printColumn(out, "Type", TYPE_WIDTH);
+    printColumn(out, "Owner", OWNER_WIDTH);
+    printColumn(out, "Number", NUMBER_WIDTH);
+    out << std::right << std::setw(BALANCE_WIDTH) << "Balance" << " Currency" << '\n'
         << std::string(ID_WIDTH + TYPE_WIDTH + OWNER_WIDTH + NUMBER_WIDTH + BALANCE_WIDTH + 9, '-');
     return out.str();
 }
