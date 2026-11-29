@@ -161,7 +161,7 @@ AccountType AccountTypeList::getUserChoice() const {
     listAccountTypes();
     std::string id;
     std::cout << "Enter accountTypeID: ";
-    // 27/11 Khoi: het dau vao thi nem InputEnded (theo gop y cua Khanh o PR #9),
+    // 27/11 Khoi: het dau vao thi nem InputEnded (theo gop y cua Khanh khi duyet code),
     // truoc day id rong -> "not found" -> chooseAccountType hoi lai mai
     if (!std::getline(std::cin >> std::ws, id)) {
         throw Utils::InputEnded();

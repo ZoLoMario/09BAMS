@@ -17,7 +17,7 @@
  * Ngay viet: 17/11/2026
  * Nguoi sua: K26DTCN115 - Luong Duc Trung, 28/11/2026 (viet lai cac ham nhap:
  *              kiem tra trang thai cin khi het dau vao, chan NaN/Inf, them header)
- *            K26DTCN100 - Vu Dang Khoi, 29/11/2026 (gop voi PR #10: het dau vao
+ *            K26DTCN100 - Vu Dang Khoi, 29/11/2026 (gop ban sua loi nhap lieu: het dau vao
  *              nem InputEnded de chuong trinh thoat gon; chan "0x10", "nan" dang chu)
  */
 
@@ -943,7 +943,7 @@ AccountType AccountTypeList::getUserChoice() const {
     listAccountTypes();
     std::string id;
     std::cout << "Enter accountTypeID: ";
-    // 27/11 Khoi: het dau vao thi nem InputEnded (theo gop y cua Khanh o PR #9),
+    // 27/11 Khoi: het dau vao thi nem InputEnded (theo gop y cua Khanh khi duyet code),
     // truoc day id rong -> "not found" -> chooseAccountType hoi lai mai
     if (!std::getline(std::cin >> std::ws, id)) {
         throw Utils::InputEnded();

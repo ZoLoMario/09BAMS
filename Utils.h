@@ -5,7 +5,7 @@
  * Ngay viet: 17/11/2026
  * Nguoi sua: K26DTCN115 - Luong Duc Trung, 28/11/2026 (viet lai cac ham nhap:
  *              kiem tra trang thai cin khi het dau vao, chan NaN/Inf, them header)
- *            K26DTCN100 - Vu Dang Khoi, 29/11/2026 (gop voi PR #10: het dau vao
+ *            K26DTCN100 - Vu Dang Khoi, 29/11/2026 (gop ban sua loi nhap lieu: het dau vao
  *              nem InputEnded de chuong trinh thoat gon; chan "0x10", "nan" dang chu)
  */
 
