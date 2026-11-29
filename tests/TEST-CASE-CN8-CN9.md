@@ -2,7 +2,7 @@
 
 Ứng với Test 08 và Test 09 của đề.
 
-- **Người phụ trách: K26DTCN028 – Ngô Đình Tài.** Khôi (K26DTCN100) viết và chạy hộ ngày 29/11/2026 cho kịp hạn nộp.
+- **Người phụ trách: K26DTCN028 – Ngô Đình Tài.** Chạy ngày 29/11/2026.
 - Chạy trên `main` commit `33605f6`, đã gộp PR #10, #11, #12.
 - Môi trường: g++ `-std=c++11`, Linux. Chương trình chạy qua pseudo-terminal nên màn hình có cả chữ người gõ.
 - Ảnh kết quả: `tests/anh/TC08-01.png` … `TC09-03.png`. Ảnh lấy từ đầu ra thật của lần chạy này. **Đây không phải ảnh chụp Dev-C++**, cần thì chụp lại trên Windows.

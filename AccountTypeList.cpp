@@ -106,7 +106,6 @@ bool AccountTypeList::saveToFile(const std::string& filename) const {
  * Tra ve: vi tri trong danh sach; -1 neu khong co
  * Nguoi viet: K26DTCN089 - Vu Trong Hanh
  * Ngay viet: 16/11/2026
- * Nguoi sua: K26DTCN100 - Vu Dang Khoi, 25/11/2026 (ho tro Hanh)
  * Nguoi duyet: K26DTCN019 - Nguyen Quoc Khanh
  * Ngay duyet: 27/11/2026
  * Ket qua: Dat
@@ -128,7 +127,6 @@ int AccountTypeList::searchID(const std::string& id) const {
  * Tra ve: con tro; nullptr neu khong co
  * Nguoi viet: K26DTCN089 - Vu Trong Hanh
  * Ngay viet: 16/11/2026
- * Nguoi sua: K26DTCN100 - Vu Dang Khoi, 25/11/2026 (ho tro Hanh)
  * Nguoi duyet: K26DTCN019 - Nguyen Quoc Khanh
  * Ngay duyet: 27/11/2026
  * Ket qua: Dat
@@ -150,7 +148,6 @@ const AccountType* AccountTypeList::findByID(const std::string& id) const {
  *         hoac ma khong ton tai (BankAccountManager bat loi va cho chon lai)
  * Nguoi viet: K26DTCN089 - Vu Trong Hanh
  * Ngay viet: 16/11/2026
- * Nguoi sua: K26DTCN100 - Vu Dang Khoi, 25/11/2026 (ho tro Hanh)
  * Nguoi duyet: K26DTCN019 - Nguyen Quoc Khanh
  * Ngay duyet: 27/11/2026
  * Ket qua: Dat. Gop y: neu het dau vao (Ctrl+Z / EOF) thi id rong, ham nem loi
@@ -184,7 +181,6 @@ AccountType AccountTypeList::getUserChoice() const {
  * Tra ve: khong; nem std::invalid_argument neu ma da ton tai
  * Nguoi viet: K26DTCN089 - Vu Trong Hanh
  * Ngay viet: 16/11/2026
- * Nguoi sua: K26DTCN100 - Vu Dang Khoi, 25/11/2026 (ho tro Hanh)
  * Nguoi duyet: K26DTCN019 - Nguyen Quoc Khanh
  * Ngay duyet: 27/11/2026
  * Ket qua: Dat
@@ -203,7 +199,6 @@ void AccountTypeList::addAccountType(const AccountType& type) {
  * Tra ve: true neu sua duoc; false neu khong co ma id hoac ma moi bi trung
  * Nguoi viet: K26DTCN089 - Vu Trong Hanh
  * Ngay viet: 16/11/2026
- * Nguoi sua: K26DTCN100 - Vu Dang Khoi, 25/11/2026 (ho tro Hanh)
  * Nguoi duyet: K26DTCN019 - Nguyen Quoc Khanh
  * Ngay duyet: 27/11/2026
  * Ket qua: Dat

@@ -4,7 +4,6 @@
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 17/11/2026
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat. Gop y: dong "Mo ta" o tren nen la "Cai dat lop BankAccount - mot
  *   tai khoan"; screenString/screenHeader chua duoc listBankAccounts (CN 6) goi.
@@ -40,7 +39,6 @@ void printColumn(std::ostream& out, const std::string& value, int width) {
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 17/11/2026
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -57,7 +55,6 @@ BankAccount::BankAccount(const std::string& id, const AccountType& type,
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 17/11/2026
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -76,7 +73,6 @@ double BankAccount::getBalance() const { return balance; }
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 17/11/2026
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -97,7 +93,6 @@ void BankAccount::setBalance(double value) { balance = value; }
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 17/11/2026; 26/11/2026 doi sang dinh dang ghi tep
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -119,7 +114,6 @@ std::string BankAccount::toString() const {
  * Ngay viet: 23/11/2026; 29/11/2026 sua loi typeName dai (vd "Basic Savings")
  *            in dinh lien vao ownerName: luon co dau cach giua cac cot, noi rong cot
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -143,7 +137,6 @@ std::string BankAccount::screenString() const {
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 23/11/2026; 29/11/2026 dung printColumn giong screenString
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -167,7 +160,6 @@ std::string BankAccount::screenHeader() {
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 17/11/2026; 23/11/2026 doi sang khong phan biet hoa/thuong
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -189,7 +181,6 @@ int BankAccount::compareTo(const BankAccount& other) const {
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 23/11/2026
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
@@ -205,7 +196,6 @@ bool BankAccount::operator<(const BankAccount& other) const {
  * Nguoi viet: K26DTCN107 - Nguyen Thanh Phong
  * Ngay viet: 17/11/2026
  * Nguoi duyet: K26DTCN089 - Vu Trong Hanh
- *   (K26DTCN100 - Vu Dang Khoi duyet thay, Hanh ban da xin phep nhom)
  * Ngay duyet: 25/11/2026
  * Ket qua: Dat
  */
