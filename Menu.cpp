@@ -1,11 +1,14 @@
 /*
  * File: Menu.cpp
  * Mo ta: Quan ly danh sach Menu (doc/ghi file, them, sua, tim)
- * Nguoi viet: K26DTCN115 - Luong Duc Trung
+ * Nguoi viet: K26DTCN089 - Vu Trong Hanh
  * Ngay viet: 16/11/2026
+ * Nguoi sua: K26DTCN115 - Luong Duc Trung, 28/11/2026 (kiem tra menu rong,
+ *            xu ly het dau vao va nhap sai trong getChoice)
  */
 
 #include "Menu.h"
+#include "Utils.h"
 
 #include <iostream>
 #include <limits>
@@ -50,7 +53,7 @@ int Menu::getChoice(const std::vector<std::string>& options) {
 
             // Xử lý khi luồng nhập kết thúc
             if (std::cin.eof()) {
-                throw std::runtime_error("Input stream closed.");
+                throw Utils::InputEnded();  // 29/11 Khoi: thong nhat voi Utils.h
             }
 
             // Xóa trạng thái lỗi

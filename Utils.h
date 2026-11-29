@@ -1,8 +1,12 @@
 /*
  * File: Utils.h
- * Mo ta: Ham nhap lieu
- * Nguoi viet: K26DTCN115 - Luong Duc Trung
- * Ngay viet: 16/11/2026
+ * Mo ta: Ham dung chung (trim, toLower, split) va cac ham nhap lieu an toan
+ * Nguoi viet: K26DTCN028 - Ngo Dinh Tai
+ * Ngay viet: 17/11/2026
+ * Nguoi sua: K26DTCN115 - Luong Duc Trung, 28/11/2026 (viet lai cac ham nhap:
+ *              kiem tra trang thai cin khi het dau vao, chan NaN/Inf, them header)
+ *            K26DTCN100 - Vu Dang Khoi, 29/11/2026 (gop voi PR #10: het dau vao
+ *              nem InputEnded de chuong trinh thoat gon; chan "0x10", "nan" dang chu)
  */
 
 
@@ -18,8 +22,40 @@
 #include <stdexcept>
 #include <cmath>
 #include <limits>
+#include <exception>
 
 namespace Utils {
+
+    /*
+     * Class: InputEnded
+     * Chuc nang: Bao het dau vao (Ctrl+Z tren Windows, Ctrl+D tren Linux, hoac file
+     *            nhap da het dong). Khong ke thua runtime_error de cac khoi
+     *            catch(runtime_error) nhap lai khong bat nham roi hoi lai mai.
+     * Nguoi viet: K26DTCN100 - Vu Dang Khoi, 27/11/2026
+     */
+    class InputEnded : public std::exception {
+    public:
+        const char* what() const noexcept override { return "Input ended (EOF)."; }
+    };
+
+    /*
+     * Ham: isPlainNumber
+     * Chuc nang: Chi nhan chu so, dau '+'/'-', dau '.', 'e'/'E' (so mu).
+     *            std::stod con doc duoc "nan", "inf", "0x10" (=16) nen phai chan truoc.
+     * Nguoi viet: K26DTCN100 - Vu Dang Khoi, 27/11/2026
+     */
+    inline bool isPlainNumber(const std::string& text) {
+        bool hasDigit = false;
+        for (std::size_t i = 0; i < text.size(); ++i) {
+            const unsigned char c = static_cast<unsigned char>(text[i]);
+            if (std::isdigit(c)) {
+                hasDigit = true;
+            } else if (c != '+' && c != '-' && c != '.' && c != 'e' && c != 'E') {
+                return false;
+            }
+        }
+        return hasDigit;
+    }
 
     // Xóa khoảng trắng ở đầu và cuối chuỗi
     inline std::string trim(const std::string& str) {
@@ -67,13 +103,12 @@ namespace Utils {
     }
 
     // Kiểm tra trạng thái nhập liệu
+    // 29/11 Khoi: nem InputEnded thay cho runtime_error. Truoc day runtime_error
+    // bi chooseAccountType bat roi hoi lai mai (lap vo han), con o menu chinh thi
+    // khong ai bat nen chuong trinh bi dung dot ngot (terminate)
     inline void checkInput() {
-        if (std::cin.eof()) {
-            throw std::runtime_error("Input stream closed.");
-        }
-
-        if (!std::cin) {
-            throw std::runtime_error("Input stream error.");
+        if (std::cin.eof() || !std::cin) {
+            throw InputEnded();
         }
     }
 
@@ -126,6 +161,11 @@ namespace Utils {
             line = trim(line);
 
             try {
+                // 29/11 Khoi: chan "0x10" (stod doc thanh 16), "nan", "inf"
+                if (!isPlainNumber(line)) {
+                    throw std::invalid_argument("Not a plain number");
+                }
+
                 size_t idx = 0;
 
                 const double val = std::stod(line, &idx);
